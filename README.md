@@ -1,218 +1,62 @@
-# Anees Saheba Guddi - Portfolio Website
+# Anees Saheba Guddi · Portfolio
 
-A modern, one-page portfolio website built with React, Vite, Tailwind CSS, and Framer Motion. Features smooth scroll animations, an AI chatbot assistant, and responsive design optimized for GitHub Pages deployment.
+Personal site at [aneessaheba.github.io](https://aneessaheba.github.io). One page with projects, experience and skills, plus two interactive parts:
 
-## 🚀 Features
+- **Chat with me**: an AI assistant that answers questions about Anees, powered by Google Gemini through a small Cloudflare Worker.
+- **Play me at chess**: a full chess game against a bot that runs in the visitor's browser.
 
-- **One-Page Layout**: Smooth scrolling navigation between sections
-- **AI Chatbot Assistant**: Portfolio-specific chatbot that answers questions using a local knowledge base
-- **Scroll Animations**: Staggered reveal animations powered by Framer Motion
-- **Responsive Design**: Mobile-friendly with hamburger menu
-- **Modern UI**: Dark theme with glass morphism effects and gradient accents
-- **GitHub & LeetCode Stats**: Live statistics widgets
-- **Fast Performance**: Optimized with Vite for quick load times
+Built with React, Vite and Tailwind CSS. Deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml` on every push to `main`.
 
-## 📁 Project Structure
-```
-portfolio/
-├── public/
-│   ├── knowledgeBase.json
-│   ├── profile.jpg          # Add your profile photo here
-│   └── resume.pdf           # Add your resume here
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── Chatbot.jsx
-│   │   └── BackToTop.jsx
-│   ├── sections/
-│   │   ├── Hero.jsx
-│   │   ├── About.jsx
-│   │   ├── Skills.jsx
-│   │   ├── Projects.jsx
-│   │   ├── Experience.jsx
-│   │   ├── Education.jsx
-│   │   ├── Stats.jsx
-│   │   └── Contact.jsx
-│   ├── data/
-│   │   ├── personalInfo.js
-│   │   ├── skills.js
-│   │   ├── projects.js
-│   │   ├── experience.js
-│   │   └── education.js
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-└── [config files]
-```
+## Run it locally
 
-## 🛠️ Installation & Setup
-
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
-- Git
-
-### Local Development
-
-1. **Clone the repository:**
 ```bash
-   git clone https://github.com/aneessaheba/aneessaheba.github.io.git
-   cd aneessaheba.github.io
-```
-
-2. **Install dependencies:**
-```bash
-   npm install
-```
-
-3. **Add your files:**
-   - Add your profile photo as `public/profile.jpg`
-   - Add your resume as `public/resume.pdf`
-
-4. **Run the development server:**
-```bash
-   npm run dev
-```
-   
-   The site will be available at `http://localhost:5173`
-
-## 📦 Build for Production
-
-To create a production build:
-```bash
-npm run build
-```
-
-The optimized files will be in the `dist` folder.
-
-To preview the production build locally:
-```bash
-npm run preview
-```
-
-## 🚀 Deploy to GitHub Pages
-
-### Option 1: Manual Deployment
-
-1. **Build the project:**
-```bash
-   npm run build
-```
-
-2. **Deploy using gh-pages:**
-```bash
-   npm run deploy
-```
-
-### Option 2: GitHub Actions (Recommended)
-
-The repository includes a GitHub Actions workflow (`.github/workflows/deploy.yml`) that automatically deploys on every push to main/master.
-
-**Setup:**
-1. Push your code to GitHub
-2. Go to repository Settings → Pages
-3. Under "Build and deployment", select "GitHub Actions" as the source
-4. The workflow will automatically deploy on every push
-
-### Important: Update Base URL
-
-If your repository name is NOT `aneessaheba.github.io`, update `vite.config.js`:
-```javascript
-export default defineConfig({
-  plugins: [react()],
-  base: '/your-repo-name/', // Change this to your repo name
-})
-```
-
-For `aneessaheba.github.io`, keep `base: '/'`
-
-## 🤖 Chatbot Knowledge Base
-
-The chatbot uses `public/knowledgeBase.json` to answer questions. It includes:
-- Personal information
-- Education details
-- Work experience
-- Projects
-- Skills
-- FAQ
-
-To update the chatbot's knowledge, edit `public/knowledgeBase.json`.
-
-### Example Questions:
-- "What is Anees currently working on?"
-- "Tell me about her HP experience"
-- "Which projects use LangChain?"
-- "What is her education and GPA?"
-- "What are her main skills?"
-
-## 🎨 Customization
-
-### Colors
-Edit `tailwind.config.js`:
-```javascript
-colors: {
-  'primary': '#6366f1',
-  'secondary': '#8b5cf6',
-  'accent': '#ec4899',
-}
-```
-
-### Content
-Update content in data files (`src/data/`) or directly in component files.
-
-### Fonts
-Update in `index.html` and `tailwind.config.js`.
-
-## 📝 Adding Your Files
-
-### Profile Photo
-1. Add your photo as `public/profile.jpg`
-2. Recommended size: 512x512px or larger (square)
-3. Formats: JPG, PNG, WebP
-
-### Resume
-1. Add your resume as `public/resume.pdf`
-2. The "Resume" button will open this file
-
-## 🔧 Troubleshooting
-
-### Build Fails
-```bash
-rm -rf node_modules package-lock.json
 npm install
-npm run build
+npm run dev
 ```
 
-### Images Not Loading
-- Ensure files are in `public/` folder
-- File names are case-sensitive
-- Check browser console for errors
+## Update the content
 
-### GitHub Pages 404
-- Verify `base` in `vite.config.js`
-- Wait 5-10 minutes after deployment
-- Check GitHub Actions tab for build status
+Everything on the page comes from one file: [`src/data/profile.js`](src/data/profile.js). Edit it to add a project, change a link or update the bio. The chat AI reads the same file, so redeploy the worker (step 3 below) after changing it.
 
-## 📄 License
+Replace `public/profile.jpeg` and `public/resume.pdf` to change the photo and résumé.
 
-This project is open source and available under the MIT License.
+## Turn on the AI chat (one-time, about 5 minutes, free)
 
-## 🙏 Acknowledgments
+The site can't hold an API key safely, because everything on GitHub Pages is public. A small Cloudflare Worker keeps the key and passes questions to Gemini. Until this is set up, the chat still works but gives simpler built-in answers.
 
-- [React](https://react.dev/)
-- [Vite](https://vitejs.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats)
-- [LeetCard](https://github.com/JacobLinCool/LeetCode-Stats-Card)
+1. **Get a Gemini API key.** Go to [aistudio.google.com/apikey](https://aistudio.google.com/apikey), sign in and create a key. The free tier is enough; don't add billing.
+2. **Create a free Cloudflare account** at [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up).
+3. **Deploy the worker.** From this folder:
 
-## 📧 Contact
+   ```bash
+   cd worker
+   npx wrangler login                       # opens the browser once
+   npx wrangler secret put GEMINI_API_KEY   # paste the key from step 1
+   npx wrangler deploy
+   ```
 
-Anees Saheba Guddi
-- Email: aneessaheba.guddi@sjsu.edu
-- LinkedIn: [Anees Saheba Guddi](https://www.linkedin.com/in/anees-saheba-guddi-215a97248/)
-- GitHub: [@aneessaheba](https://github.com/aneessaheba)
+   The last command prints the worker's address, like `https://anees-portfolio-chat.<your-name>.workers.dev`.
+4. **Tell the site where the worker is.** Paste that address into [`src/config.js`](src/config.js):
 
----
+   ```js
+   export const CHAT_API_URL = 'https://anees-portfolio-chat.<your-name>.workers.dev';
+   ```
 
-Made with ❤️ by Anees Saheba Guddi
+5. Commit and push. The chat header changes from "Quick-answer mode" to "Answers from her portfolio".
+
+Good to know:
+
+- The worker only accepts requests from `aneessaheba.github.io` and localhost, limits each visitor to 20 messages per 10 minutes, and tells the AI to answer only from the profile data.
+- To use a different Gemini model or allow another domain, edit `worker/wrangler.toml` and run `npx wrangler deploy` again.
+- If Gemini is down or over its free quota, the chat falls back to the built-in answers automatically.
+
+## Where things are
+
+```
+src/data/profile.js      all site content
+src/components/          page sections and the chat panel
+src/chess/               chess board, game logic and the bot engine
+src/lib/                 chat client and built-in fallback answers
+src/config.js            chat backend address
+worker/                  Cloudflare Worker that talks to Gemini
+```

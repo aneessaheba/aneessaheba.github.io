@@ -1,0 +1,12 @@
+name = "anees-portfolio-chat"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Which Gemini model answers. "gemini-flash-latest" always follows Google's newest Flash model.
+GEMINI_MODEL = "gemini-flash-latest"
+# Websites allowed to use this chat backend (comma-separated).
+ALLOWED_ORIGINS = "https://aneessaheba.github.io,http://localhost:5173,http://localhost:4173"
+
+# The API key is a secret and is NOT stored in this file. Set it with:
+#   npx wrangler secret put GEMINI_API_KEY

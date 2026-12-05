@@ -2,15 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anees Saheba Guddi - Portfolio</title>
-    <meta name="description" content="Portfolio of Anees Saheba Guddi - MS in Applied Data Intelligence specializing in Generative AI, LLMs, and Data Engineering" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Anees Saheba Guddi · LLMs, Agentic AI & Deep Learning</title>
+    <meta name="description" content="Anees Saheba Guddi is an MS student in Applied Data Intelligence at San José State University working on LLMs, agentic AI and deep learning. Chat with her AI assistant or play a game of chess." />
+    <meta property="og:title" content="Anees Saheba Guddi · LLMs, Agentic AI & Deep Learning" />
+    <meta property="og:description" content="Projects, experience and skills. Chat with my AI assistant or play me at chess." />
+    <meta property="og:image" content="https://aneessaheba.github.io/profile.jpeg" />
+    <meta name="theme-color" content="#faf7f2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // Apply the saved or system colour theme before the page paints.
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
