@@ -121,7 +121,7 @@ export function localAnswer(query) {
     return `I have ${publications.length} first-author papers to appear at IEEE Big Data (Dec 2026):\n${publications.map((p) => `- **${p.title}** ([code](${p.code}))`).join('\n')}`;
   }
 
-  if (has('chess')) return 'Scroll to the **Chess** section of this page to play a game against my chess bot. Pick a side and a difficulty and make your move.';
+  if (has('chess')) return 'You can play my chess bot on the [chess page](/chess.html). Pick a side and a difficulty and make your move.';
 
   const matches = searchProjects(tokens);
   const skillHits = searchSkills(tokens);

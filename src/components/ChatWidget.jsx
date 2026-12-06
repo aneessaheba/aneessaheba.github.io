@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, RotateCcw, X } from 'lucide-react';
 import { profile } from '../data/profile.js';
-import { aiEnabled, askBot } from '../lib/chat.js';
+import { askBot } from '../lib/chat.js';
 import RichText from './RichText.jsx';
 
 const GREETING = {
@@ -47,7 +47,7 @@ export default function ChatWidget({ open, pending, onClose }) {
     setBusy(false);
   };
 
-  // A question passed in from elsewhere on the page (hero box, suggestion chips).
+  // A question passed in from elsewhere on the page (contact section).
   useEffect(() => {
     if (pending.open && pending.question && pending.nonce !== handledNonce.current) {
       handledNonce.current = pending.nonce;
@@ -93,7 +93,7 @@ export default function ChatWidget({ open, pending, onClose }) {
           <p className="font-medium leading-tight">Anees</p>
           <p className="flex items-center gap-1.5 text-xs text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-ok" />
-            {aiEnabled ? 'AI version of me' : 'Quick answers'}
+            {busy ? 'typing…' : 'online'}
           </p>
         </div>
         {messages.length > 1 && (
@@ -117,7 +117,6 @@ export default function ChatWidget({ open, pending, onClose }) {
               <div className="max-w-[90%] rounded-2xl rounded-bl-md bg-sunken px-3.5 py-2.5 text-[0.95rem] leading-snug">
                 <RichText text={m.content} />
               </div>
-              {m.source === 'local' && aiEnabled && <p className="mt-1 pl-1 text-xs text-muted">The AI is unavailable right now, so this is a quick built-in answer.</p>}
             </div>
           )
         )}
@@ -148,13 +147,6 @@ export default function ChatWidget({ open, pending, onClose }) {
             <ArrowUp className="h-[18px] w-[18px]" />
           </button>
         </div>
-        <p className="mt-2 text-center text-xs text-muted">
-          {aiEnabled ? 'These replies are written by an AI in my voice, so they can be wrong. For anything important,' : 'Quick automatic answers from my portfolio. For anything else,'}{' '}
-          <a href={`mailto:${profile.email}`} className="underline underline-offset-2 hover:text-ink">
-            email me
-          </a>
-          .
-        </p>
       </form>
     </div>
   );

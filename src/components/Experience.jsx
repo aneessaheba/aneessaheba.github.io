@@ -1,54 +1,114 @@
+import { ArrowUpRight, ChevronDown, FileText, GraduationCap } from 'lucide-react';
 import { education, experience, publications } from '../data/profile.js';
 import Section from './Section.jsx';
 import Reveal from './Reveal.jsx';
 
-function Row({ period, title, place, children }) {
+function Job({ job }) {
   return (
-    <Reveal className="grid gap-2 border-t border-line py-8 first:border-t-0 first:pt-0 md:grid-cols-[13rem_1fr] md:gap-8">
-      <p className="font-mono text-sm text-muted">{period}</p>
-      <div>
-        <h3 className="font-display text-2xl font-medium tracking-tight">{title}</h3>
-        <p className="mt-0.5 text-muted">{place}</p>
-        {children}
+    <article className="card p-7 sm:p-10">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
+        <div>
+          <p className="font-mono text-sm uppercase tracking-[0.14em] text-accent">{job.period}</p>
+          <h3 className="mt-3 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{job.role}</h3>
+          <p className="mt-2 text-lg text-muted">
+            {job.company} · {job.location}
+          </p>
+          <p className="mt-6 text-lg leading-relaxed">{job.summary}</p>
+        </div>
+        <dl className="grid grid-cols-2 content-start gap-4">
+          {job.highlights.map((h) => (
+            <div key={h.label} className="rounded-2xl bg-sunken px-5 py-5">
+              <dd className="font-display text-3xl font-medium tracking-tight">{h.value}</dd>
+              <dt className="mt-1.5 leading-snug text-muted">{h.label}</dt>
+            </div>
+          ))}
+        </dl>
       </div>
-    </Reveal>
+      <details className="group mt-8 border-t border-line pt-6">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-medium text-accent [&::-webkit-details-marker]:hidden">
+          What I did, in detail
+          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+        </summary>
+        <ul className="mt-5 max-w-4xl space-y-3">
+          {job.points.map((point) => (
+            <li key={point} className="relative pl-5 leading-relaxed text-muted before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent">
+              {point}
+            </li>
+          ))}
+        </ul>
+      </details>
+    </article>
+  );
+}
+
+function IconTile({ icon: Icon }) {
+  return (
+    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
+      <Icon className="h-6 w-6" />
+    </span>
   );
 }
 
 export default function Experience() {
   return (
-    <Section id="experience" number="03" eyebrow="Experience, papers & education" title="Where I've worked, published and studied.">
-      <div>
-        {experience.map((job) => (
-          <Row key={job.company} period={job.period} title={job.role} place={`${job.company} · ${job.location}`}>
-            <ul className="mt-4 space-y-2.5">
-              {job.points.map((point) => (
-                <li key={point} className="relative pl-5 text-muted before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent">
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </Row>
-        ))}
-        {publications.map((p) => (
-          <Row key={p.title} period={p.date} title={p.title} place={`${p.venue} · ${p.note}`}>
-            <a href={p.code} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-medium underline decoration-line underline-offset-4 hover:decoration-accent">
-              Code
-            </a>
-          </Row>
-        ))}
-        {education.map((e) => (
-          <Row key={e.school} period={e.period} title={e.degree} place={`${e.school} · ${e.location} · GPA ${e.gpa}`}>
-            <ul className="mt-4 flex flex-wrap gap-1.5">
-              {e.courses.map((c) => (
-                <li key={c} className="chip">
-                  {c}
-                </li>
-              ))}
-            </ul>
-          </Row>
-        ))}
-      </div>
-    </Section>
+    <>
+      <Section id="experience" number="02" eyebrow="Experience" title="Where I've worked.">
+        <div className="space-y-8">
+          {experience.map((job) => (
+            <Reveal key={job.company}>
+              <Job job={job} />
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="publications" number="03" eyebrow="Publications" title="What I've published.">
+        <div className="grid gap-8 lg:grid-cols-2">
+          {publications.map((p, i) => (
+            <Reveal key={p.title} delay={i * 80}>
+              <article className="card flex h-full flex-col p-7 sm:p-9">
+                <IconTile icon={FileText} />
+                <p className="mt-6 font-mono text-sm uppercase tracking-[0.14em] text-accent">
+                  {p.date} · {p.note}
+                </p>
+                <h3 className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight">{p.title}</h3>
+                <p className="mt-3 text-lg text-muted">{p.venue}</p>
+                <a href={p.code} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1 pt-6 font-medium text-accent hover:underline">
+                  View the code
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="education" number="04" eyebrow="Education" title="Where I've studied.">
+        <div className="grid gap-8 lg:grid-cols-2">
+          {education.map((e, i) => (
+            <Reveal key={e.school} delay={i * 80}>
+              <article className="card flex h-full flex-col p-7 sm:p-9">
+                <div className="flex items-start justify-between gap-4">
+                  <IconTile icon={GraduationCap} />
+                  <p className="rounded-full bg-sunken px-4 py-1.5 font-mono text-sm text-muted">GPA {e.gpa}</p>
+                </div>
+                <p className="mt-6 font-mono text-sm uppercase tracking-[0.14em] text-accent">{e.period}</p>
+                <h3 className="mt-3 font-display text-2xl font-medium leading-snug tracking-tight">{e.degree}</h3>
+                <p className="mt-2 text-lg text-muted">
+                  {e.school} · {e.location}
+                </p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {e.courses.map((c) => (
+                    <li key={c} className="rounded-full border border-line bg-bg px-3 py-1 text-sm text-ink/80">
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }

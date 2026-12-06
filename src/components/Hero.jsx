@@ -1,8 +1,5 @@
-import { useState } from 'react';
-import { ArrowUp, FileText, Github, Linkedin, Mail, Youtube } from 'lucide-react';
+import { FileText, Github, Linkedin, Mail, Youtube } from 'lucide-react';
 import { profile } from '../data/profile.js';
-
-const starters = ['What are you working on right now?', 'Which projects use RAG?', 'What did you do at HP?'];
 
 const socials = [
   { icon: Github, href: profile.links.github, label: 'GitHub' },
@@ -11,15 +8,7 @@ const socials = [
   { icon: Mail, href: `mailto:${profile.email}`, label: 'Email' },
 ];
 
-export default function Hero({ onChat }) {
-  const [question, setQuestion] = useState('');
-
-  const submit = (e) => {
-    e.preventDefault();
-    onChat(question.trim() || undefined);
-    setQuestion('');
-  };
-
+export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="container-page grid items-center gap-12 pb-20 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-28">
@@ -38,42 +27,16 @@ export default function Hero({ onChat }) {
           <p className="mt-5 max-w-xl font-display text-2xl italic leading-snug text-muted sm:text-3xl">
             I work on large language models, agentic AI and deep learning.
           </p>
-          <p className="mt-5 max-w-xl text-lg text-muted">
-            {profile.program} student at {profile.school}. I make long-context inference cheaper, build agents that fix real GitHub issues, and train Transformers from scratch. Before that, a year at HP building support chatbots.
-          </p>
-
-          <form onSubmit={submit} className="mt-8 max-w-xl">
-            <label htmlFor="hero-ask" className="mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-muted">
-              Ask me anything
-            </label>
-            <div className="flex items-center gap-2 rounded-full border border-line bg-surface p-1.5 pl-5 shadow-card transition-colors focus-within:border-accent">
-              <input
-                id="hero-ask"
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder="e.g. Have you fine-tuned LLMs?"
-                maxLength={500}
-                autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted/70"
-              />
-              <button type="submit" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-on-accent transition hover:brightness-110" aria-label="Ask">
-                <ArrowUp className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {starters.map((s) => (
-                <button key={s} type="button" onClick={() => onChat(s)} className="rounded-full border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-accent">
-                  {s}
-                </button>
-              ))}
-            </div>
-          </form>
+          <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-muted">
+            <p>
+              I'm an MS student in Applied Data Intelligence at {profile.school}, graduating {profile.graduating}. My recent work spans the LLM stack: making long-context inference cheaper through KV-cache compression, building tool-using agents that fix real GitHub issues, and training Transformers, Vision Transformers, LSTMs and GANs from scratch in PyTorch.
+            </p>
+            <p>
+              I also build the systems around the models: RAG pipelines, Kafka and Spark streaming pipelines, data warehouses and microservices. Before grad school I spent a year as a Software Development Engineer at HP, building customer-support chatbots.
+            </p>
+          </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#chess" className="btn-ghost">
-              <span aria-hidden="true" className="text-base leading-none">♞</span>
-              Play me at chess
-            </a>
             <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-ghost">
               <FileText className="h-4 w-4" />
               Résumé

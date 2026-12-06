@@ -1,6 +1,6 @@
 // Turns the profile data into plain text for the chat AI's instructions.
 // Imported by the Cloudflare Worker in /worker.
-import { profile, projects, experience, publications, skills, education } from './profile.js';
+import { profile, projects, experience, publications, skills, education, articles } from './profile.js';
 
 export function buildProfileText() {
   const lines = [];
@@ -37,8 +37,12 @@ export function buildProfileText() {
     lines.push(`  ${p.description}`);
     if (p.github) lines.push(`  GitHub: ${p.github}`);
     if (p.live) lines.push(`  Live demo: ${p.live}`);
+    if (p.dataset) lines.push(`  Dataset on Hugging Face: ${p.dataset}`);
   }
 
-  lines.push('', 'THIS WEBSITE: visitors can play chess against a bot in the "Chess" section of the page.');
+  lines.push('', 'ARTICLES ON MEDIUM:');
+  for (const a of articles) lines.push(`- "${a.title}" (${a.date}): ${a.url}`);
+
+  lines.push('', 'THIS WEBSITE: visitors can play chess against a bot on the chess page, https://aneessaheba.github.io/chess.html (the "Play chess" button at the top of the site).');
   return lines.join('\n');
 }

@@ -179,7 +179,7 @@ export default function ChessSection() {
   return (
     <Section
       id="chess"
-      number="05"
+      className="border-t-0 !pt-10 sm:!pt-12"
       eyebrow="Chess"
       title="Play me at chess."
       intro="Or rather, my bot: a small alpha-beta engine that runs right here in your browser and plays for me around the clock. Tap a piece, then tap where it should go."

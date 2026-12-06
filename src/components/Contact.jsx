@@ -7,6 +7,8 @@ const links = [
   ['LinkedIn', profile.links.linkedin],
   ['YouTube', profile.links.youtube],
   ['Medium', profile.links.medium],
+  ['Hugging Face', profile.links.huggingface],
+  ['Kaggle', profile.links.kaggle],
   ['LeetCode', profile.links.leetcode],
   ['Tableau', profile.links.tableau],
 ];
@@ -17,7 +19,7 @@ export default function Contact({ onChat }) {
       <div className="container-page py-20 sm:py-28">
         <Reveal>
           <p className="eyebrow">
-            <span className="text-muted">06</span> <span className="mx-1 text-line">/</span> Contact
+            <span className="text-muted">07</span> <span className="mx-1 text-line">/</span> Contact
           </p>
           <h2 className="mt-3 max-w-3xl font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-7xl">
             Let's build something<span className="text-accent">.</span>
