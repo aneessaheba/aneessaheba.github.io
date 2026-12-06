@@ -1,10 +1,10 @@
 import Reveal from './Reveal.jsx';
 
-export default function Section({ id, number, eyebrow, title, intro, children, className = '' }) {
+export default function Section({ id, number, eyebrow, title, intro, children, className = '', compact = false }) {
   return (
     <section id={id} className={`border-t border-line py-20 sm:py-28 ${className}`}>
       <div className="container-page">
-        <Reveal className="mb-10 max-w-2xl sm:mb-14">
+        <Reveal className={`max-w-2xl ${compact ? 'mb-7' : 'mb-10 sm:mb-14'}`}>
           <p className="eyebrow">
             {number && (
               <>
